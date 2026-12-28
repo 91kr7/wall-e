@@ -7,7 +7,7 @@ Binding rules for anyone (human or agent) working in this repository.
 - Markdown files → **English**
 - Chat conversation → **English**
 - No calques from other languages (word-for-word translations)
-- Established technical terms (e.g. `spec`, `plugin`, `commit`, `hook`) → keep them as they are
+- Established technical terms (e.g. `spec`, `batch`, `commit`, `hook`) → keep them as they are
 
 ## 2. Markdown style
 

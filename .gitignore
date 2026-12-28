@@ -2,7 +2,7 @@
 .idea/
 
 # Workflow runtime output (belongs to the target projects, not to this repository)
-.sdd/
+.wall-e/
 
 # macOS
 .DS_Store
