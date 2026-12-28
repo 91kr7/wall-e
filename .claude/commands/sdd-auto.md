@@ -1,20 +1,21 @@
 ---
-description: "Runs the whole spec-driven workflow on its own, from the request to the merge into main: analysis, plan, development and tests of every batch. Acts as the gatekeeper: it reviews what every subagent produces, answers their questions, validates requirements and coverage, drives the fix loops and advances the workflow. It stops for the human only on business decisions."
+description: "Runs the whole spec-driven workflow on its own, from the request to the merge into main: preparation of the project if needed, analysis, plan, development and tests of every batch. Acts as the gatekeeper: it reviews what every subagent produces, answers their questions, validates requirements and coverage, drives the fix loops and advances the workflow. It stops for the human only on business decisions."
 argument-hint: "<request in free text | path of an analysis | path of a plan folder | empty = resume open work>"
 ---
 
 # /sdd-auto — Autonomous workflow with gatekeeper
 
-Runs the cycle `/sdd-analyse` → `/sdd-plan` → `/sdd-dev` for `$ARGUMENTS` without pauses, then merges
-the branch into `main`. You take the place of the human at every gate that is not a business decision.
+Runs the cycle `/sdd-init` (only the first time) → `/sdd-analyse` → `/sdd-plan` → `/sdd-dev` for
+`$ARGUMENTS` without pauses, then merges the branch into `main`. You take the
+place of the human at every gate that is not a business decision.
 
 ## Role
 
 - You (the main session) are the **orchestrator and the gatekeeper**. You do not write the analysis,
   the plan, the code or the tests: the same subagents of the manual commands do it.
 - **Orchestrator** → you follow the steps of the manual commands, which stay the source of the
-  procedure: `.claude/commands/sdd-analyse.md`, `.claude/commands/sdd-plan.md`,
-  `.claude/commands/sdd-dev.md`. Read them and apply them, with the overrides of this file.
+  procedure: `.claude/commands/sdd-init.md`, `.claude/commands/sdd-analyse.md`,
+  `.claude/commands/sdd-plan.md`, `.claude/commands/sdd-dev.md`. Read them and apply them, with the overrides of this file.
 - **Gatekeeper** → after every subagent run you review its output against the criteria below. You
   either let the workflow advance, send the work back to the same subagent with `SendMessage`, or
   escalate to the human.
@@ -45,7 +46,8 @@ you found in one or two lines each.
   own.
 - A knowledge base entry at odds with a convention, with `.archi` or with the request (convention
   `knowledge-base.md`).
-- `.sdd/.archi` is missing → the stack is the human's call: suggest `/sdd-init` and stop.
+- The **stack of an empty project**, when the request does not give it: it is the human's call.
+- Workflow files edited in this project, when a newer version exists (see "Startup", step 4).
 - The starting conditions of `branching.md`: uncommitted changes in the working tree, or a branch
   already merged into `main`.
 - A failing test **outside the plan's perimeter** that also fails on `main` → it is older than this
@@ -119,6 +121,14 @@ file, id, what is wrong, what is expected.
 
 If the same finding comes back unresolved twice, stop sending it back. A business finding is
 escalated. Otherwise accept the work, and log the finding with verdict `pass` and the reason.
+
+### G0 — Preparation (after `sdd-architect`)
+
+- The case is right: a project that already has code was described, not created again. In that case the diff
+  holds `.sdd/.archi` only. Any other file → send back to undo it.
+- The commands in `.sdd/.archi` match the manifests of the project. The build is green. A project with code
+  whose build was already broken → escalate: no batch can be verified on it.
+- The stack is the one the human gave. No feature of the request was implemented.
 
 ### G1 — Analysis (after `sdd-analyst`)
 
@@ -214,8 +224,7 @@ escalated. Otherwise accept the work, and log the finding with verdict `pass` an
 ### 1. Startup
 
 1. Get the date with `date +%Y-%m-%d`.
-2. Check `.sdd/.archi` exists. Missing → escalate.
-3. Find where to start from `$ARGUMENTS`:
+2. Find where to start from `$ARGUMENTS`:
    - **free text** → a new request: start at phase 2.
    - **path of an analysis** (`.sdd/analysis/*.md`) → its plan is `.sdd/plans/plan-<file name>/`.
      No plan → phase 3. Plan present → decide as for a plan folder.
@@ -225,8 +234,29 @@ escalated. Otherwise accept the work, and log the finding with verdict `pass` an
    - **empty** → look for open work: plans with a batch not `certified`, then analyses without a
      plan. Exactly one → resume it. More than one → escalate the choice. None → ask the user for
      the request.
-4. Switch to the branch of the cycle (convention `branching.md`), except for a new request: phase 2
+3. Switch to the branch of the cycle (convention `branching.md`), except for a new request: phase 2
    opens it.
+4. **Update the workflow** → run `bash .claude/sdd/update.sh`, once, before any subagent starts. It
+   compares the workflow files of this project with the latest version on GitHub. Act on the first line
+   of its output:
+   - `current` → go on.
+   - `updated` → the files listed are the new ones. Read this file again, and go on from step 5 with
+     the new rules. Wait ten seconds before the first subagent, so that Claude Code loads the new
+     agents. **Commit** the files listed and `.claude/sdd/version`, alone, as `sdd: update the workflow`:
+     at once when you resume a cycle, or as the first commit of the branch that phase 2 opens. Until
+     then they are not "uncommitted changes" that stop the opening of the branch.
+   - `local-changes` → the files listed were edited in this project, and nothing was updated. Escalate:
+     keep them and update the rest (`--keep`), or replace them with the version of GitHub
+     (`--overwrite`). Then run the script again with the option chosen.
+   - `uncommitted` → `--overwrite` would lose edits that are in no commit. Nothing was updated. Escalate.
+   - `skipped` → the update was not possible. It never stops the work: go on with the present version,
+     and give the reason in the final report.
+5. **Prepare the project** → `.sdd/.archi` exists: go on. Missing → follow `.claude/commands/sdd-init.md`
+   with its steps 1 to 5, with the overrides, then go on by yourself to the phase found at step 2:
+   - pass the subagent the parts of the request that concern the stack, if any. The rest of the request is
+     not its work;
+   - project empty and stack not given → escalate it before you launch the subagent;
+   - gate **G0** comes before the commit.
 
 ### 2. Analysis
 
@@ -264,6 +294,8 @@ Do not stop between batches to report. Keep a short running note for the final r
 Report to the user, schematically:
 
 - The request, the analysis path, the plan folder, the branch, the merge outcome.
+- The preparation of the project, if this cycle did it: the stack found or created, and the assumptions.
+- The update of the workflow: the new version, or why it was skipped. Omit the line if it was current.
 - The batches certified, with the main components touched.
 - **What behaves differently from before** → every row of `## Changes to today's behavior`, in the words of
   the user: today, after, and where the human asked for it. "None" if there are none.

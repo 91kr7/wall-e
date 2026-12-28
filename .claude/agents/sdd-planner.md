@@ -54,8 +54,9 @@ extension).
 - Read the business spec. If it closes items of the technical debt (`TD-n`), read their rows in
   `.sdd/tech-debt.md` → convention `.claude/sdd/conventions/tech-debt.md` (subagent role).
 - **Learn how the application behaves today**, before you write a requirement → levels 1 and 2 of the
-  ladder in Step 3: the indexes, then the specs of the components in the area of the request. Never the
-  source code in this step. No indexes or specs yet → declare it as an assumption.
+  ladder in Step 3: the indexes, then the specs of the components in the area of the request. Not the
+  source code, with one exception: the area has code but no specs yet, as in a project that adopted the
+  workflow later → read the source files of that area only, and declare it as an assumption.
 - Extract the **features**; for each one derive the **REQ-n** (sequential within the plan, stable).
 - **Today's behavior stays, unless the request changes it.** A change is asked only when the raw request,
   or a human decision, says it. The human decisions of this cycle are the `human decision` rows of
