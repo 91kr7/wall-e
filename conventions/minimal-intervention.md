@@ -20,5 +20,5 @@ Whoever touches the code makes the **smallest change that satisfies the contract
 - **Developer** → the perimeter is the batch's interventions (INT). A change no INT and no spec asks
   for does not belong in the batch.
 - **Tester** → the perimeter is the tests and their infrastructure (configuration, fixtures). The
-  source code is never touched, not even by one line: a failure caused by the code is a defect to
-  report.
+  source code is never changed, not even by one line: a failure caused by the code is a defect to
+  report. The only exception is the temporary break that proves a test can fail, undone at once.

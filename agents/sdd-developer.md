@@ -216,7 +216,8 @@ Navigation:
 ```
 
 True for every type: no framework, template, style or internal detail — only observable behavior.
-Every line of the contract is a test case.
+Every line of the contract must be verifiable. The tester decides whether it needs a test, and at which
+level.
 
 ### The right level: contract, not implementation
 

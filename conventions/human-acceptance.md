@@ -44,7 +44,9 @@ batch observable.
 
 - **Planner** → writes the scenarios when it writes the batches; the impossibility of writing one is
   a signal to cut the batch differently.
-- **Tester** → derives the e2e tests from them, together with the UI component specs: the scenario
-  gives the user path, the specs give the exact names.
+- **Tester** → derives the user paths of the e2e tests from them, and the exact names from the UI
+  component specs. A scenario is not an e2e test by itself: what a cheaper level proves is tested there,
+  and a scenario on the look alone gets no test.
 - **Orchestrator** → presents them when closing the batch as an **optional manual check**: the batch
-  is already certified by the green tests, the scenarios are not a gate.
+  is already certified by the green tests, the scenarios are not a gate. The look checks reported by
+  the tester are presented with them: no test covers those.

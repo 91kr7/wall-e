@@ -88,7 +88,16 @@ Once a batch is certified, it moves on to the next, until the plan is complete o
       a full pass costs about twenty minutes, and on an intermediate batch it proves nothing the
       plan's closing pass does not prove again
 12. Questions from the tester → same brokering convention as step 8.
-13. On return, assess the report:
+13. On return, run the **mechanical check** on the report and the diff. If something is wrong, resume
+    `sdd-tester` with the precise list of gaps:
+    - the working tree holds no change to the source code: no temporary break was left behind;
+    - every REQ closed by the batch has a row in the test plan, with a test (new or existing) or, for
+      the look alone, a human check;
+    - every row with a test names the fault it would find, and no fact is tested at two levels;
+    - every removed test has a reason and, unless its behavior was removed, the test that still covers
+      the function.
+
+    Then assess the outcome:
     - **all tests green** → move the batch status straight to `certified`: green tests certify the
       batch, with no human acceptance gate (if in doubt, re-run the test commands given in
       `.sdd/.archi` to confirm), then **commit** the work of the tester (tests and their artefacts),
@@ -106,12 +115,12 @@ Once a batch is certified, it moves on to the next, until the plan is complete o
     of the plan.
 15. Report to the user, schematically, the outcome of the batch just closed:
     - the batch executed, the components created/modified and the build outcome
-    - the tests written and the outcome of the run; the defects and regressions, if any
+    - the tests added, updated and removed, and the outcome of the run; the defects and regressions, if any
     - the knowledge base entries you created or updated during the batch, with their paths; omit
       the line if there are none
     - the **acceptance checklist** → read the `## Human acceptance` section of the batch file and
       report its scenarios: an optional manual check; the batch status is already `certified`
-      thanks to the green tests.
+      thanks to the green tests. Add the tester's **look checks**, and say that no test covers them.
 16. Go back to step 4 for the next batch.
 
 ### Closing the plan
