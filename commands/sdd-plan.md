@@ -25,7 +25,7 @@ Delegates the technical planning of the spec `$ARGUMENTS` to the `sdd-planner` s
    current date.
 3. The subagent stops for the **validation of the requirements** (and any questions):
    - present the user with the path of `requirements.md` and a schematic summary of the features and
-     requirements
+     requirements, with the rows of `## Changes to today's behavior`
    - collect the confirmation or the corrections
    - apply the convention `${CLAUDE_PLUGIN_ROOT}/conventions/question-brokering.md` (orchestrator
      role): resume the same subagent with `SendMessage` and repeat until the human validates.

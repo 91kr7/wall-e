@@ -19,6 +19,13 @@ Command output enters the agent's context and costs tokens: verbosity must be ke
 - If the output is still long → filter it (e.g. `| tail`, `grep` on the errors) instead of reading
   it whole.
 
+## Who runs the tests
+
+- **Only `sdd-tester`**, in every phase: the full suites, the re-runs and a run on `main` included.
+- The orchestrator reads the report and the diff. To confirm a result it resumes `sdd-tester`, or
+  launches it again, with the exact commands to run. It never starts a test itself.
+- The build is not a test: the developer runs it, and the orchestrator can repeat it.
+
 ## Scope of execution: narrow during the batch, wider in its closing run
 
 - While working on a module → run **only that module's tests** (idiomatic filters: `mvn -q

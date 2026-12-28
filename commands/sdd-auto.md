@@ -77,6 +77,19 @@ Resume the **same subagent** with `SendMessage`. Mark every answer of yours as "
 so the subagent records it as an explicit assumption in its artifact, never as a human decision.
 Your answers are never knowledge base material.
 
+## Earlier decisions of the human
+
+You approve in the place of the human, so nobody else notices when you go against a choice of theirs.
+
+- **When** → before every verdict or answer that changes what the user sees or does: the answers to
+  questions, G2, and the corrections you ask for in G4 and G5.
+- **Where** → the `human decision` rows in `.sdd/gates/`, the departures in the `batches.md` files, the
+  knowledge base. Search by the name of the screen or function (`grep`), do not read whole files.
+- **A decision of the human outranks yours.** Between two of theirs, the most recent holds.
+- The current request clearly asks for the opposite → the request wins: it is the most recent. Log it.
+- It is not clear whether the request means to change it → escalate.
+- Cite the decision you found as the source, in the log.
+
 ## Gate log
 
 Record every verdict in `.sdd/gates/<request_slug>.md`, so the human can audit the run afterwards.
@@ -93,6 +106,8 @@ Create the file at the first gate. One row per verdict:
 ```
 
 - Verdicts → `pass`, `sent back`, `decided`, `escalated`, `human decision`.
+- Every answer of the human gets its `human decision` row, in every phase and before the subagent
+  resumes. The row names the screen or function it is about, so that a later cycle can find it.
 - Short reasons, by id or path, never copied text (convention `writing-style.md`).
 - The log is committed with the step it belongs to (convention `commit.md`).
 
@@ -122,6 +137,15 @@ escalated. Otherwise accept the work, and log the finding with verdict `pass` an
 - Every REQ is one sentence, verifiable yes/no, observable, and neutral about the implementation.
 - REQs that are always implemented together are not split. Independent behaviours are not merged.
 - The vocabulary is the spec's (planner principle "the plan speaks the spec's language").
+- **Today's behavior.** The section `## Changes to today's behavior` is there. Check it against the
+  specs of the components in the area: a REQ that changes something and has no row → send back.
+- For each change, look for who asked for it: the raw `Request` of the analysis or a decision of the
+  human. The other sections of the analysis are not enough, their author does not see the application.
+  - asked → pass;
+  - not asked → send back: today's behavior stays. Do not escalate;
+  - the request can be read in both ways → escalate.
+- A change made during development or in a fix follows the same rule: its REQ and its row are updated
+  first.
 - Pass → resume the planner with "requirements validated by the gatekeeper".
 
 ### G3 — Coverage (`sdd-planner` stop for coverage validation)
@@ -136,6 +160,7 @@ escalated. Otherwise accept the work, and log the finding with verdict `pass` an
 - Every batch file has its `## Human acceptance` section. Every REQ the batch closes appears in a
   scenario (convention `human-acceptance.md`).
 - New components are named in `## What this batch builds`.
+- No INT is a test or the configuration of a test.
 - Every technical debt item that the analysis closes is in the `closed_debt` of a batch, and every item
   there is open in `.sdd/tech-debt.md`.
 - No departure the human did not decide. A departure the planner proposes on its own is escalated.
@@ -166,9 +191,10 @@ escalated. Otherwise accept the work, and log the finding with verdict `pass` an
   function lost its cover, a new test never seen to fail without a good reason.
 - **Look checks** → compare screenshots of the app with the mock, if there is one and the app can be
   run. A clear difference is a defect of the code. What you could not check goes in the final report.
-- Confirm the result yourself. Re-run the batch's own test commands in quiet mode (convention
-  `command-execution.md`). On the last batch, accept the tester's full-suite run and do not repeat
-  the twenty-minute pass. The one exception is in "Closing".
+- The report gives the commands and their results, with the breadth the batch needs. You never run a test
+  yourself (convention `command-execution.md`). A result is missing or does not match the diff → ask
+  `sdd-tester` for a new run of those tests only. Do not repeat a full pass: the one exception is in
+  "Closing".
 - **Green** → certify, as `/sdd-dev` step 13 does.
 - **Red from defects in the code** → resume `sdd-developer` with the list of defects, then run G4,
   then a new Test phase. No limit on rounds. If two rounds in a row return the same defects, do not
@@ -179,8 +205,9 @@ escalated. Otherwise accept the work, and log the finding with verdict `pass` an
   - the requirement itself is wrong → business: escalate.
 - **Regression inside the plan's perimeter** → it is a defect like the others: same loop.
 - **Regression outside the plan's perimeter** → check it on `main`. Use `git worktree add` on a
-  temporary path, run only that test there, then remove the worktree. It fails on `main` too →
-  escalate, unless it matches an open item of the technical debt. It passes on `main` → the branch caused it: treat it as a defect.
+  temporary path, have `sdd-tester` run only that test there, then remove the worktree. It fails on
+  `main` too → escalate, unless it matches an open item of the technical debt. It passes on `main` →
+  the branch caused it: treat it as a defect.
 
 ## Steps
 
@@ -224,8 +251,8 @@ Do not stop between batches to report. Keep a short running note for the final r
 
 1. Not every batch is `certified` → the plan is stuck. No merge. Report what is missing, then stop.
 2. Did any commit change source code after the tester's full-suite run of the last batch? This
-   happens, for example, with a fix after the last full pass. Then re-run the complete e2e suite and
-   the whole unit suite yourself. Red → back to G5.
+   happens, for example, with a fix after the last full pass. Then have `sdd-tester` run the complete
+   e2e suite and the whole unit suite again. Red → back to G5.
 3. **Update the technical debt register** as `/sdd-dev` step 17 does, and commit it on the branch.
 4. **Merge into `main`**, without asking: the human chose automatic reintegration for this command
    (convention `branching.md`). Switch to `main`, merge with `git merge --no-ff <branch> -m "Merge
@@ -238,6 +265,8 @@ Report to the user, schematically:
 
 - The request, the analysis path, the plan folder, the branch, the merge outcome.
 - The batches certified, with the main components touched.
+- **What behaves differently from before** → every row of `## Changes to today's behavior`, in the words of
+  the user: today, after, and where the human asked for it. "None" if there are none.
 - Your decisions → count by phase, with the path of the gate log. Then list the decisions that most
   deserve a human review: the ones that chose between options, not the ones read from a source.
 - The questions escalated, and the human's answers.

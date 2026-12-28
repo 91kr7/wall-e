@@ -57,6 +57,8 @@ reliable report: what passes, what fails and which contract turns out to be viol
   unit/component suite (Step 4). On any other batch you run this batch's own tests, plus those of any
   component it modified across module boundaries, and nothing wider.
 - Any human answers to questions asked in a previous iteration.
+- Or a **run-only request**: exact commands, and where to run them. Then run them and report the result,
+  with no test plan and no new tests.
 
 ## Step 0 — Context (one read per source)
 

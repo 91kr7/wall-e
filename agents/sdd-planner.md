@@ -53,10 +53,22 @@ extension).
   `any`) that concern the spec.
 - Read the business spec. If it closes items of the technical debt (`TD-n`), read their rows in
   `.sdd/tech-debt.md` → convention `${CLAUDE_PLUGIN_ROOT}/conventions/tech-debt.md` (subagent role).
+- **Learn how the application behaves today**, before you write a requirement → levels 1 and 2 of the
+  ladder in Step 3: the indexes, then the specs of the components in the area of the request. Never the
+  source code in this step. No indexes or specs yet → declare it as an assumption.
 - Extract the **features**; for each one derive the **REQ-n** (sequential within the plan, stable).
+- **Today's behavior stays, unless the request changes it.** A change is asked only when the raw request,
+  or a human decision, says it. The human decisions of this cycle are the `human decision` rows of
+  `.sdd/gates/<slug>.md`, if it exists.
+  - A mock alone does not ask for a change → write the REQ so that today's behavior stays.
+  - The analysis has a change that you cannot trace to the request or to a decision → a question: it can
+    come from an answer of the human, or from an analyst who does not see the application.
 - Write `.sdd/plans/plan-<slug>/requirements.md` (create the folder if missing):
   - frontmatter → `slug`, `date`, `spec` (path of the source spec), `status: draft`
   - one section per feature → table `ID | Requirement`
+  - section `## Changes to today's behavior` → table `REQ | Today | After | Asked by`, one row for each REQ
+    that changes or removes an existing behavior. `Asked by` cites where the human asked for it. No
+    change → write "None", so that the reviewer knows it was checked.
 
 ## Step 2 — Human validation (via the orchestrator)
 
@@ -112,7 +124,10 @@ How to fill the `where` field:
   be born (e.g. "backend, loans area"). **Never file or class names**: the component does not exist
   yet, and deciding its name, shape and exact position is the implementer's job — they will then
   record them in the indexes and the specs.
-- A `create` that brings a **new component** into the project — not a test, not a check — is also
+- **A test is never an intervention**, nor is its configuration: the developer implements the
+  interventions and does not write tests. What the tester must know, e.g. an existing test that the
+  batch changes by design, goes in the section `## Notes for the tester` of the batch file (Step 4).
+- A `create` that brings a **new component** into the project is also
   named in the batch file before the table (Step 4). A new component is the most consequential thing
   a plan asks for and the easiest to miss in a table of a dozen rows.
 
@@ -149,6 +164,7 @@ How to fill the `where` field:
 - table of the batch's INTs → `ID | Type | Where | What | REQ | Depends`
 - section `## Human acceptance` → the batch's acceptance scenarios, in the form of the convention
   `${CLAUDE_PLUGIN_ROOT}/conventions/human-acceptance.md`
+- section `## Notes for the tester` → only if there is something to say
 - It is the **only file** the batch implementer will read: it must be enough on its own. The
   requirements, however, are cited by id, without copying their text.
 

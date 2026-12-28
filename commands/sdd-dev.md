@@ -101,8 +101,9 @@ Once a batch is certified, it moves on to the next, until the plan is complete o
 
     Then assess the outcome:
     - **all tests green** → move the batch status straight to `certified`: green tests certify the
-      batch, with no human acceptance gate (if in doubt, re-run the test commands given in
-      `.sdd/.archi` to confirm), then **commit** the work of the tester (tests and their artefacts),
+      batch, with no human acceptance gate (if in doubt, ask `sdd-tester` for a new run:
+      convention `${CLAUDE_PLUGIN_ROOT}/conventions/command-execution.md`), then **commit** the work of
+      the tester (tests and their artefacts),
       following the convention `${CLAUDE_PLUGIN_ROOT}/conventions/commit.md`.
     - **red tests caused by defects in the code** → present the report to the user and ask how to
       proceed: send the fixes to the developer (resume `sdd-developer` with the list of defects, then
