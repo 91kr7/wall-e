@@ -51,7 +51,8 @@ extension).
 
 - Read `.sdd/knowledge-base/index.md` if it exists, and open the entries in scope `planning` (or
   `any`) that concern the spec.
-- Read the business spec.
+- Read the business spec. If it closes items of the technical debt (`TD-n`), read their rows in
+  `.sdd/tech-debt.md` → convention `${CLAUDE_PLUGIN_ROOT}/conventions/tech-debt.md` (subagent role).
 - Extract the **features**; for each one derive the **REQ-n** (sequential within the plan, stable).
 - Write `.sdd/plans/plan-<slug>/requirements.md` (create the folder if missing):
   - frontmatter → `slug`, `date`, `spec` (path of the source spec), `status: draft`
@@ -139,7 +140,8 @@ How to fill the `where` field:
 
 `.sdd/plans/plan-<slug>/batches/batch-<feature-slug>.md` (one per batch):
 
-- frontmatter → `batch`, `feature`, `closed_req`, `depends`
+- frontmatter → `batch`, `feature`, `closed_req`, `depends`; also `closed_debt` when the batch closes
+  items of the technical debt
 - if the batch creates any new component → section `## What this batch builds` **before** the table:
   one line per new component, its name and what it is for. Only new components go in it; a batch
   that creates none omits the section. Whoever opens the file must see that something is being

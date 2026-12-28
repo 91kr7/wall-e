@@ -194,6 +194,8 @@ For every failing test, find the cause:
   another area of the project), stop there: report the failure as it is, **without investigating its
   cause** — the human decides whether it is worth digging. Reconstructing other people's contracts
   is not your job.
+- **The failure matches an open item of `.sdd/tech-debt.md`** → report it with the id of the item. It
+  stays red → convention `${CLAUDE_PLUGIN_ROOT}/conventions/tech-debt.md` (subagent role).
 - **The contract itself looks wrong** → that is a question for the human (Step 1), not a decision of
   yours.
 

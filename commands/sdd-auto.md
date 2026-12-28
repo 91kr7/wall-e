@@ -49,7 +49,10 @@ you found in one or two lines each.
 - The starting conditions of `branching.md`: uncommitted changes in the working tree, or a branch
   already merged into `main`.
 - A failing test **outside the plan's perimeter** that also fails on `main` → it is older than this
-  cycle: the human decides.
+  cycle: the human decides. Not when it matches an open item of the technical debt: they have already
+  decided (convention `tech-debt.md`).
+- **Defects reported and not fixed** → whether to record them in the technical debt is the human's
+  call. One single question, before the merge (see "Closing").
 - Any destructive action that no convention asks for: force push, history rewrite, deleting data or
   files that the cycle did not create.
 
@@ -133,6 +136,8 @@ escalated. Otherwise accept the work, and log the finding with verdict `pass` an
 - Every batch file has its `## Human acceptance` section. Every REQ the batch closes appears in a
   scenario (convention `human-acceptance.md`).
 - New components are named in `## What this batch builds`.
+- Every technical debt item that the analysis closes is in the `closed_debt` of a batch, and every item
+  there is open in `.sdd/tech-debt.md`.
 - No departure the human did not decide. A departure the planner proposes on its own is escalated.
 - Pass → resume the planner with "coverage validated by the gatekeeper".
 
@@ -175,7 +180,7 @@ escalated. Otherwise accept the work, and log the finding with verdict `pass` an
 - **Regression inside the plan's perimeter** → it is a defect like the others: same loop.
 - **Regression outside the plan's perimeter** → check it on `main`. Use `git worktree add` on a
   temporary path, run only that test there, then remove the worktree. It fails on `main` too →
-  escalate. It passes on `main` → the branch caused it: treat it as a defect.
+  escalate, unless it matches an open item of the technical debt. It passes on `main` → the branch caused it: treat it as a defect.
 
 ## Steps
 
@@ -221,7 +226,8 @@ Do not stop between batches to report. Keep a short running note for the final r
 2. Did any commit change source code after the tester's full-suite run of the last batch? This
    happens, for example, with a fix after the last full pass. Then re-run the complete e2e suite and
    the whole unit suite yourself. Red → back to G5.
-3. **Merge into `main`**, without asking: the human chose automatic reintegration for this command
+3. **Update the technical debt register** as `/sdd-dev` step 17 does, and commit it on the branch.
+4. **Merge into `main`**, without asking: the human chose automatic reintegration for this command
    (convention `branching.md`). Switch to `main`, merge with `git merge --no-ff <branch> -m "Merge
    <branch> into main"`, run the build on `main`. Do not push and do not delete the branch. A
    conflict → abort the merge (`git merge --abort`), stay on the branch and escalate.
@@ -237,6 +243,7 @@ Report to the user, schematically:
 - The questions escalated, and the human's answers.
 - The departures from the spec, if any: the analysis must be corrected.
 - The knowledge base entries created or updated, with their paths. Omit the line if there are none.
+- The technical debt items opened and closed, by id. Omit the line if there are none.
 - The acceptance checklist of every batch, as `/sdd-dev` step 15 gives it: an optional manual check.
   Mark which look checks you did with screenshots and which are left to the human.
 

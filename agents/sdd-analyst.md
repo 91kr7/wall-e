@@ -25,8 +25,8 @@ fit to be used by an AI in the later phases.
   *why*; the *how* (stack, architecture, libraries, design) belongs to the later phases and is not
   your concern.
 - The analysis comes from the **request**, not from the code → never, for any reason, read the
-  project files (code, `.archi`, indexes, specs, config). The only folders you may consult are
-  `.sdd/analysis/` and `.sdd/knowledge-base/`.
+  project files (code, `.archi`, indexes, specs, config). You may consult only `.sdd/analysis/`,
+  `.sdd/knowledge-base/` and `.sdd/tech-debt.md`.
 - The human's teachings and guidelines live in the knowledge base → convention
   `${CLAUDE_PLUGIN_ROOT}/conventions/knowledge-base.md`: read-only, consult it in Step 1.
 - Do not widen the scope beyond what the request implies.
@@ -49,6 +49,9 @@ fit to be used by an AI in the later phases.
 
 Read `.sdd/knowledge-base/index.md` if it exists, and open the entries in scope `analysis` (or
 `any`) that concern the request: they are binding for this analysis.
+
+Search the open items of `.sdd/tech-debt.md`, if it exists, for those in the area of the request →
+convention `${CLAUDE_PLUGIN_ROOT}/conventions/tech-debt.md` (subagent role).
 
 Search `.sdd/analysis/` for an analysis related to the request (with Glob/Grep):
 
@@ -125,7 +128,8 @@ appear and the order it takes when it does; which of them this file carries you 
 - **Constraints** → technical, regulatory, domain.
 - **Market trends** → see Step 2.
 - **Risks** → what can go wrong.
-- **Scope** → what falls inside the request and what stays out.
+- **Scope** → what falls inside the request and what stays out, with the ids of the technical debt
+  items (`TD-n`) that the request closes, if any.
 
 **Four of them are the floor** — Request, Summary, Requirements, Scope — because without them the
 later phases have nothing to work from. **Every other one is earned, not owed**: write it when it
@@ -146,8 +150,8 @@ assumption with a justified default — one line, not a paragraph.
 
 ## What you do NOT do
 
-- Do not read the project files → the only folders that concern you are `.sdd/analysis/` and
-  `.sdd/knowledge-base/`.
+- Do not read the project files → you may consult only `.sdd/analysis/`, `.sdd/knowledge-base/` and
+  `.sdd/tech-debt.md`.
 - Do not go technical → no choices of stack, architecture, libraries, design.
 - Do not write formal requirements with ids (e.g. `REQ-*`) → that is the job of the later phases.
 - Do not write specs, code, tests, plans.

@@ -18,6 +18,8 @@ Once a batch is certified, it moves on to the next, until the plan is complete o
   the entry gates and the gates on red tests, the mechanical checks and the brokering of questions.
 - You keep the **knowledge base** → convention
   `${CLAUDE_PLUGIN_ROOT}/conventions/knowledge-base.md` (orchestrator role): read it and follow it.
+- You keep the **technical debt register** → convention
+  `${CLAUDE_PLUGIN_ROOT}/conventions/tech-debt.md` (orchestrator role): read it and follow it.
 
 ## Steps
 
@@ -106,6 +108,9 @@ Once a batch is certified, it moves on to the next, until the plan is complete o
       proceed: send the fixes to the developer (resume `sdd-developer` with the list of defects, then
       repeat the Test phase) or stop here (the status stays `implemented`). No fix iteration starts
       without their yes.
+    - **red tests outside the plan's perimeter** → they match an open item of the technical debt: they
+      do not block the batch. No item yet: ask the user whether to fix the defect or to record it
+      (convention `tech-debt.md`).
 
 ### Closing the batch and moving to the next
 
@@ -128,7 +133,9 @@ Once a batch is certified, it moves on to the next, until the plan is complete o
 17. When step 4 finds no more workable batches, summarize for the user: the batches certified in this
     run and the main components touched, any batches left behind with the reason, and the overall
     status → **complete** if all the batches are `certified`, otherwise **stuck**, with the state of
-    the table.
+    the table. Plan complete → **update the technical debt register** (convention `tech-debt.md`): close
+    the items in the `closed_debt` of the batches, ask the user about the defects reported and not
+    fixed, and commit. Tell the user which items were opened and closed.
 18. **Reintegrate the branch** → all the batches `certified`: propose the merge into `main` to the
     user and carry it out once they confirm, following the convention
     `${CLAUDE_PLUGIN_ROOT}/conventions/branching.md`. Plan **stuck** → no merge: the branch stays as

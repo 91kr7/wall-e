@@ -105,6 +105,8 @@ Report schematically:
 - The components created or modified, with their paths, and the modules touched.
 - The outcome of the build: commands run and result.
 - The divergences found between the plan and the reality of the code; empty if none.
+- The **defects found outside the batch** and not fixed, with `file:line` → convention
+  `${CLAUDE_PLUGIN_ROOT}/conventions/tech-debt.md` (subagent role); empty if none.
 - The knowledge base entries **applied**, cited by id; empty if none.
 - The **questions for the human** → the list the orchestrator will forward to the user; empty if
   there are none.
