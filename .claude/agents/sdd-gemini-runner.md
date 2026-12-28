@@ -19,7 +19,7 @@ context, not in its own. The orchestrator only gets a schematic summary.
 ## Input (passed to you by the orchestrator)
 
 - **Role to delegate** → the name of the agent whose prompt must be forwarded (e.g. `sdd-planner`).
-  Its file is `${CLAUDE_PLUGIN_ROOT}/agents/<role>.md`.
+  Its file is `.claude/agents/<role>.md`.
 - **Step input** → the raw request or the path of the spec/analysis, as the native subagent would
   receive it.
 - **Current date** in ISO-8601 format.
@@ -29,9 +29,9 @@ context, not in its own. The orchestrator only gets a schematic summary.
 
 ## Step 1 — Load the role's prompt
 
-- Read `${CLAUDE_PLUGIN_ROOT}/agents/<role>.md`.
+- Read `.claude/agents/<role>.md`.
 - Take the **body** of the file (discard the YAML frontmatter between `---`).
-- If the body references conventions via `${CLAUDE_PLUGIN_ROOT}/conventions/<file>.md` that are
+- If the body references conventions via `.claude/sdd/conventions/<file>.md` that are
   indispensable to the output, read them and keep them ready to include in the prompt at Step 2.
 
 ## Step 2 — Build the prompt for Gemini
@@ -45,7 +45,7 @@ order:
 3. The indispensable conventions, included in full, if needed. Among them, if
    `.sdd/knowledge-base/index.md` exists, the **knowledge base**: the index plus the full content of
    the entries in scope for the delegated role (convention
-   `${CLAUDE_PLUGIN_ROOT}/conventions/knowledge-base.md`) — Gemini cannot read them by itself. They
+   `.claude/sdd/conventions/knowledge-base.md`) — Gemini cannot read them by itself. They
    are input only: the delegated role never produces knowledge base entries.
 4. An **output contract** that replaces the role's instructions about tools and file writing (Gemini
    runs in print mode and writes NOTHING):

@@ -13,12 +13,12 @@ the branch into `main`. You take the place of the human at every gate that is no
 - You (the main session) are the **orchestrator and the gatekeeper**. You do not write the analysis,
   the plan, the code or the tests: the same subagents of the manual commands do it.
 - **Orchestrator** → you follow the steps of the manual commands, which stay the source of the
-  procedure: `${CLAUDE_PLUGIN_ROOT}/commands/sdd-analyse.md`, `${CLAUDE_PLUGIN_ROOT}/commands/sdd-plan.md`,
-  `${CLAUDE_PLUGIN_ROOT}/commands/sdd-dev.md`. Read them and apply them, with the overrides of this file.
+  procedure: `.claude/commands/sdd-analyse.md`, `.claude/commands/sdd-plan.md`,
+  `.claude/commands/sdd-dev.md`. Read them and apply them, with the overrides of this file.
 - **Gatekeeper** → after every subagent run you review its output against the criteria below. You
   either let the workflow advance, send the work back to the same subagent with `SendMessage`, or
   escalate to the human.
-- All the conventions in `${CLAUDE_PLUGIN_ROOT}/conventions/` still hold: commit, branching, knowledge base,
+- All the conventions in `.claude/sdd/conventions/` still hold: commit, branching, knowledge base,
   writing style, command execution. Read the ones the manual commands cite.
 
 ## Overrides of the manual commands
@@ -230,17 +230,17 @@ escalated. Otherwise accept the work, and log the finding with verdict `pass` an
 
 ### 2. Analysis
 
-Follow `${CLAUDE_PLUGIN_ROOT}/commands/sdd-analyse.md` with its steps 1 to 6, with the overrides. Gate **G1**
+Follow `.claude/commands/sdd-analyse.md` with its steps 1 to 6, with the overrides. Gate **G1**
 comes before the branch is opened and before the commit.
 
 ### 3. Plan
 
-Follow `${CLAUDE_PLUGIN_ROOT}/commands/sdd-plan.md` with its steps 1 to 6. Gates **G2** and **G3** replace the two
+Follow `.claude/commands/sdd-plan.md` with its steps 1 to 6. Gates **G2** and **G3** replace the two
 human validations.
 
 ### 4. Development and tests
 
-Follow `${CLAUDE_PLUGIN_ROOT}/commands/sdd-dev.md` from startup to step 16. Gate **G4** after every development
+Follow `.claude/commands/sdd-dev.md` from startup to step 16. Gate **G4** after every development
 run, gate **G5** after every test run. One change to its entry gates: a batch `in progress` with a
 clean working tree and no `implement batch` commit for it is work that was lost. Set it back to
 `todo` and log it. With uncommitted changes the working tree is not clean: escalate.

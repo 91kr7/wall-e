@@ -18,7 +18,7 @@ human. Without it they stay in a report that nobody reads again.
 - Work not done yet, ideas and wishes → they are new requests.
 - A requirement of the current plan that is not met → it is a defect of the batch, to be fixed.
 - A defect the human has not decided on → it stays in the report until they do.
-- How the agents must work → convention `${CLAUDE_PLUGIN_ROOT}/conventions/knowledge-base.md`.
+- How the agents must work → convention `.claude/sdd/conventions/knowledge-base.md`.
 
 ## Format
 

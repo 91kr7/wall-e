@@ -1,7 +1,7 @@
 # Convention — Project knowledge base
 
 The knowledge base is what the human **teaches** the agents: how to do something they do not know
-how to do, and the guidelines on how this plugin's workflow and specs are applied in this project.
+how to do, and the guidelines on how this workflow and specs are applied in this project.
 Written down once, honored by every phase without having to be repeated.
 
 ## Where it lives
@@ -29,7 +29,7 @@ Two kinds of entry, and nothing else:
 
 - **`how-to`** → a procedure or a technique the agents do not know: how a tool of this project is
   driven, the steps of an operation that cannot be deduced, the trick that makes something work.
-- **`guideline`** → how the plugin's workflow and specs are applied here: a stylistic preference for
+- **`guideline`** → how the workflow and its specs are applied here: a stylistic preference for
   the artifacts, a standing constraint on the work, a way of interpreting a step.
 
 In both cases the entry must be **durable and reusable**: it holds beyond the current request, and
@@ -107,7 +107,7 @@ an entry.
 
 ## Precedence
 
-- The knowledge base **refines** the plugin conventions and the artifacts, it never contradicts
+- The knowledge base **refines** the workflow conventions and the artifacts, it never contradicts
   them.
 - A knowledge base entry at odds with a convention, with `.archi` or with the current request → a
   question for the human (convention `question-brokering.md`), not a decision of your own.

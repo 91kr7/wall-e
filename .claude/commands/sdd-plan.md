@@ -14,9 +14,9 @@ Delegates the technical planning of the spec `$ARGUMENTS` to the `sdd-planner` s
 - You act as the **broker** between the subagent and the human, for questions and for the two
   validations.
 - You keep the **knowledge base** → convention
-  `${CLAUDE_PLUGIN_ROOT}/conventions/knowledge-base.md` (orchestrator role): read it and follow it.
+  `.claude/sdd/conventions/knowledge-base.md` (orchestrator role): read it and follow it.
 - You work on the **branch of the cycle**, normally opened by `/sdd-analyse` → convention
-  `${CLAUDE_PLUGIN_ROOT}/conventions/branching.md`.
+  `.claude/sdd/conventions/branching.md`.
 
 ## Steps
 
@@ -27,7 +27,7 @@ Delegates the technical planning of the spec `$ARGUMENTS` to the `sdd-planner` s
    - present the user with the path of `requirements.md` and a schematic summary of the features and
      requirements, with the rows of `## Changes to today's behavior`
    - collect the confirmation or the corrections
-   - apply the convention `${CLAUDE_PLUGIN_ROOT}/conventions/question-brokering.md` (orchestrator
+   - apply the convention `.claude/sdd/conventions/question-brokering.md` (orchestrator
      role): resume the same subagent with `SendMessage` and repeat until the human validates.
 4. When the batches are ready, the subagent stops for the **validation of the REQ ↔ INT coverage**:
    - present the user with the **paths** of the files produced and a schematic summary of the
@@ -36,9 +36,9 @@ Delegates the technical planning of the spec `$ARGUMENTS` to the `sdd-planner` s
    - same convention as step 3: resume the same subagent until the human validates.
 5. **Switch to the branch** of the cycle — the one named after the spec's `request_slug` — or open
    it from `main` if the analysis predates this rule and it does not exist, following the convention
-   `${CLAUDE_PLUGIN_ROOT}/conventions/branching.md`. The plan is not committed on `main`.
+   `.claude/sdd/conventions/branching.md`. The plan is not committed on `main`.
 6. When the subagent has finished, **commit** what it produced, following the convention
-   `${CLAUDE_PLUGIN_ROOT}/conventions/commit.md`.
+   `.claude/sdd/conventions/commit.md`.
 7. Report to the user, schematically:
    - the path of the plan folder
    - the branch opened (or switched to)
@@ -51,4 +51,4 @@ Delegates the technical planning of the spec `$ARGUMENTS` to the `sdd-planner` s
 
 If the user asks to **delegate the planning to Gemini / Google Antigravity** → do not launch
 `sdd-planner`: delegate to the bridge subagent `sdd-gemini-runner` (role `sdd-planner`) following the
-convention `${CLAUDE_PLUGIN_ROOT}/conventions/gemini-antigravity-delegation.md`.
+convention `.claude/sdd/conventions/gemini-antigravity-delegation.md`.

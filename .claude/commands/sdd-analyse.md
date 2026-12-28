@@ -14,9 +14,9 @@ It delegates the analysis of the request `$ARGUMENTS` to the `sdd-analyst` subag
 - The analysis is produced by the `sdd-analyst` subagent.
 - You act as the **broker** between the subagent and the human for questions.
 - You keep the **knowledge base** → convention
-  `${CLAUDE_PLUGIN_ROOT}/conventions/knowledge-base.md` (orchestrator role): read it and follow it.
+  `.claude/sdd/conventions/knowledge-base.md` (orchestrator role): read it and follow it.
 - You open the **branch of the cycle**: this command is normally the first that writes, so the
-  branch is yours to open → convention `${CLAUDE_PLUGIN_ROOT}/conventions/branching.md`.
+  branch is yours to open → convention `.claude/sdd/conventions/branching.md`.
 
 ## Steps
 
@@ -27,20 +27,20 @@ It delegates the analysis of the request `$ARGUMENTS` to the `sdd-analyst` subag
    `.sdd/analysis/` context it needs on its own in its Step 1. Handing it project material is how an
    analysis turns technical and outgrows its budget.
 3. If the subagent returns questions for the human → apply the convention
-   `${CLAUDE_PLUGIN_ROOT}/conventions/question-brokering.md` (orchestrator role): put the questions
+   `.claude/sdd/conventions/question-brokering.md` (orchestrator role): put the questions
    to the user, resume the same subagent with `SendMessage` and repeat until no questions are left.
 4. **Check the size** of the file produced → convention
-   `${CLAUDE_PLUGIN_ROOT}/conventions/analysis-shape.md`: read the `size:` class in its frontmatter
+   `.claude/sdd/conventions/analysis-shape.md`: read the `size:` class in its frontmatter
    and compare the budget with `wc -l`. Over budget → resume the same subagent with `SendMessage`,
    naming the class, the budget and the actual count, and asking it to cut. **Once only**: what
    comes back is committed as it is.
    - Which sections the file carries is the subagent's call, not yours: a missing section is the
      rule working, never something to send back. You measure the length, nothing else.
 5. **Open the branch** of the cycle, now that the slug and the type are known, following the
-   convention `${CLAUDE_PLUGIN_ROOT}/conventions/branching.md`. Before the commit, never after: the
+   convention `.claude/sdd/conventions/branching.md`. Before the commit, never after: the
    analysis is not committed on `main`.
 6. **Commit** what the subagent produced, following the convention
-   `${CLAUDE_PLUGIN_ROOT}/conventions/commit.md`.
+   `.claude/sdd/conventions/commit.md`.
 7. Report to the user, schematically:
    - the path of the analysis file produced
    - the type of analysis: new, fix or evolution
@@ -52,4 +52,4 @@ It delegates the analysis of the request `$ARGUMENTS` to the `sdd-analyst` subag
 
 If the user asks to **delegate the analysis to Gemini / Google Antigravity** → do not launch
 `sdd-analyst`: delegate to the bridge subagent `sdd-gemini-runner` (role `sdd-analyst`) following the
-convention `${CLAUDE_PLUGIN_ROOT}/conventions/gemini-antigravity-delegation.md`.
+convention `.claude/sdd/conventions/gemini-antigravity-delegation.md`.

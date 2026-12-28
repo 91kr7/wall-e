@@ -22,7 +22,7 @@ reliable report: what passes, what fails and which contract turns out to be viol
   never the expected results.
 - **Minimal intervention** → the smallest change that gets the tests written and run: tests and test
   infrastructure only, never the source code → convention
-  `${CLAUDE_PLUGIN_ROOT}/conventions/minimal-intervention.md`.
+  `.claude/sdd/conventions/minimal-intervention.md`.
 - Test the rules, not the boilerplate: a component that merely forwards data, with no logic of its
   own, does not deserve a unit test.
 - **One fact, one test, at one level** → each fact is proven once, at the cheapest level that can find
@@ -34,15 +34,15 @@ reliable report: what passes, what fails and which contract turns out to be viol
 - Cite requirements with their qualified id (e.g. `plan-<slug>/REQ-15`), without copying their text
   (identifiers convention).
 - Run the commands in quiet mode and retrieve detailed output only for the failing tests, in a
-  targeted way → convention `${CLAUDE_PLUGIN_ROOT}/conventions/command-execution.md`.
+  targeted way → convention `.claude/sdd/conventions/command-execution.md`.
 - The human's teachings and guidelines are binding for the tests too → convention
-  `${CLAUDE_PLUGIN_ROOT}/conventions/knowledge-base.md`: read-only, consult it in Step 0.
+  `.claude/sdd/conventions/knowledge-base.md`: read-only, consult it in Step 0.
 - Test code (names, assertions, comments) is strictly in English → convention
-  `${CLAUDE_PLUGIN_ROOT}/conventions/code-language.md`; assertions on GUI text, instead, use the
+  `.claude/sdd/conventions/code-language.md`; assertions on GUI text, instead, use the
   localization language the human chose.
 
 - **Write for the human who reviews it** → convention
-  `${CLAUDE_PLUGIN_ROOT}/conventions/writing-style.md`: technical terms, simple sentences,
+  `.claude/sdd/conventions/writing-style.md`: technical terms, simple sentences,
   nothing repeated. The reader may not be a native English speaker, and a long artifact is a
   worse artifact.
 
@@ -79,7 +79,7 @@ reliable report: what passes, what fails and which contract turns out to be viol
 ## Step 1 — Questions for the human (via the orchestrator)
 
 - If a REQ or a spec is so ambiguous that you cannot derive a test from it, stop and ask: apply the
-  convention `${CLAUDE_PLUGIN_ROOT}/conventions/question-brokering.md` (subagent role).
+  convention `.claude/sdd/conventions/question-brokering.md` (subagent role).
 - If you have no questions, carry on without stopping.
 
 ## Step 2 — Define the test plan
@@ -97,7 +97,7 @@ reliable report: what passes, what fails and which contract turns out to be viol
   keyboard and focus, layout that must not cut or cover, reload, reconnection. A batch that adds or
   changes a user's path in a graphical interface **must** have at least one e2e for that path; a batch
   with no GUI has none. Derive the path from the `## Human acceptance` scenarios (convention
-  `${CLAUDE_PLUGIN_ROOT}/conventions/human-acceptance.md`) and the exact names from the UI component specs. A
+  `.claude/sdd/conventions/human-acceptance.md`) and the exact names from the UI component specs. A
   "Shows" entry alone is not a reason for an e2e. An error visible to the user gets an e2e only when no
   cheaper level proves its message. One representative case, never a matrix. In an app **with no
   backend**, the e2e also replaces the API test. Write and run them on intermediate batches too, and
@@ -161,7 +161,7 @@ What you do NOT plan:
   - e2e tests → do not touch the source code, a rebuild costs too much: leave out the user's action, or
     change the input, in the test file. The test must fail at the assertion on the result.
   - A test that still passes proves nothing → correct it or delete it.
-- Comments → convention `${CLAUDE_PLUGIN_ROOT}/conventions/code-comments.md`, in the tests you write
+- Comments → convention `.claude/sdd/conventions/code-comments.md`, in the tests you write
   and in the existing ones you open: a verbose or false comment found in a file you are already
   modifying is shortened or deleted there and then.
 
@@ -197,7 +197,7 @@ For every failing test, find the cause:
   cause** — the human decides whether it is worth digging. Reconstructing other people's contracts
   is not your job.
 - **The failure matches an open item of `.sdd/tech-debt.md`** → report it with the id of the item. It
-  stays red → convention `${CLAUDE_PLUGIN_ROOT}/conventions/tech-debt.md` (subagent role).
+  stays red → convention `.claude/sdd/conventions/tech-debt.md` (subagent role).
 - **The contract itself looks wrong** → that is a question for the human (Step 1), not a decision of
   yours.
 

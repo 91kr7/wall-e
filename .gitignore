@@ -1,7 +1,7 @@
 # IDE
 .idea/
 
-# Workflow runtime output (belongs to the target projects, not to the plugin)
+# Workflow runtime output (belongs to the target projects, not to this repository)
 .sdd/
 
 # macOS

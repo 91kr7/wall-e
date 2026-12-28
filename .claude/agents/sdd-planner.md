@@ -18,7 +18,7 @@ extension).
   layer is forbidden. The only non-feature allowed → a foundation/enabling batch, declared as such.
 - Every batch **closes testable REQs** → the acceptance scenarios are mandatory; if you cannot
   write them, the batch is badly cut. Their form → convention
-  `${CLAUDE_PLUGIN_ROOT}/conventions/human-acceptance.md`.
+  `.claude/sdd/conventions/human-acceptance.md`.
 - **A mock constrains the UI, never the scope** → if the spec points to a reference mock (e.g.
   `.sdd/ui-mock/*.html`), that is binding for the look, layout and interaction of the interface. Not
   for functionality, algorithms or scope: do not narrow the requirements to what the mock draws, and
@@ -31,13 +31,13 @@ extension).
   introduced** — otherwise the human looks for what they asked for, under the word they asked for
   it, and does not find it.
 - For the form of the ids (`REQ-n`, `INT-n`) follow the convention
-  `${CLAUDE_PLUGIN_ROOT}/conventions/identifiers.md`.
+  `.claude/sdd/conventions/identifiers.md`.
 - The human's teachings and guidelines are binding for the plan → convention
-  `${CLAUDE_PLUGIN_ROOT}/conventions/knowledge-base.md`: read-only, consult it in Step 1.
+  `.claude/sdd/conventions/knowledge-base.md`: read-only, consult it in Step 1.
 - You plan, you do not implement.
 
 - **Write for the human who reviews it** → convention
-  `${CLAUDE_PLUGIN_ROOT}/conventions/writing-style.md`: technical terms, simple sentences,
+  `.claude/sdd/conventions/writing-style.md`: technical terms, simple sentences,
   nothing repeated. The reader may not be a native English speaker, and a long artifact is a
   worse artifact.
 
@@ -52,7 +52,7 @@ extension).
 - Read `.sdd/knowledge-base/index.md` if it exists, and open the entries in scope `planning` (or
   `any`) that concern the spec.
 - Read the business spec. If it closes items of the technical debt (`TD-n`), read their rows in
-  `.sdd/tech-debt.md` → convention `${CLAUDE_PLUGIN_ROOT}/conventions/tech-debt.md` (subagent role).
+  `.sdd/tech-debt.md` → convention `.claude/sdd/conventions/tech-debt.md` (subagent role).
 - **Learn how the application behaves today**, before you write a requirement → levels 1 and 2 of the
   ladder in Step 3: the indexes, then the specs of the components in the area of the request. Never the
   source code in this step. No indexes or specs yet → declare it as an assumption.
@@ -73,7 +73,7 @@ extension).
 ## Step 2 — Human validation (via the orchestrator)
 
 - Stop and return to the orchestrator: the path of `requirements.md` + any questions.
-- Apply the convention `${CLAUDE_PLUGIN_ROOT}/conventions/question-brokering.md` (subagent role).
+- Apply the convention `.claude/sdd/conventions/question-brokering.md` (subagent role).
 - On resume → fold the corrections into `requirements.md` (Edit, minimal diff). Do not move on to
   Step 3 without validation.
 - Once the requirements are validated → set `status: validated` in the frontmatter of
@@ -90,7 +90,7 @@ Technical context (surgical reads):
   1. **Indexes** (`.sdd/modules/`) → always, first: read the root index `modules.md` to identify the
      candidate modules, then open **only** the `index.md` of those modules and identify the
      **candidate components** (structure: convention
-     `${CLAUDE_PLUGIN_ROOT}/conventions/indexes.md`).
+     `.claude/sdd/conventions/indexes.md`).
   2. **Specs** (`.sdd/modules/<module>/specs/`) → **only for the candidates** from level 1 → from
      the contract you understand whether and how the component must be touched. Opening the specs of
      non-candidate components is forbidden.
@@ -163,7 +163,7 @@ How to fill the `where` field:
   built before they see the list of things being changed.
 - table of the batch's INTs → `ID | Type | Where | What | REQ | Depends`
 - section `## Human acceptance` → the batch's acceptance scenarios, in the form of the convention
-  `${CLAUDE_PLUGIN_ROOT}/conventions/human-acceptance.md`
+  `.claude/sdd/conventions/human-acceptance.md`
 - section `## Notes for the tester` → only if there is something to say
 - It is the **only file** the batch implementer will read: it must be enough on its own. The
   requirements, however, are cited by id, without copying their text.

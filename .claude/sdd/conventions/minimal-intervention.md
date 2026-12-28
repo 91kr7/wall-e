@@ -12,7 +12,7 @@ Whoever touches the code makes the **smallest change that satisfies the contract
   imports, dependency bumps, cleanups of code you were not asked to touch.
 - What is not part of the perimeter and looks wrong → **report it in the final output**, do not fix
   it: it is the human who decides whether it becomes work of its own or an item of the technical debt
-  (convention `${CLAUDE_PLUGIN_ROOT}/conventions/tech-debt.md`).
+  (convention `.claude/sdd/conventions/tech-debt.md`).
 - More code is more surface to maintain and to review: a bigger intervention needs a reason, and the
   reason goes in the final output.
 

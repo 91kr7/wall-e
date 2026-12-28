@@ -24,7 +24,7 @@ defeats the isolation and doubles the token cost for the same content.
   the step input, the current date and the chosen Gemini model. It handles question brokering and
   the checks/gates required by the command, as always.
 - **`sdd-gemini-runner`** → reads the role's prompt file
-  (`${CLAUDE_PLUGIN_ROOT}/agents/<role>.md`), forwards it to `agy` in print mode, and **writes
+  (`.claude/agents/<role>.md`), forwards it to `agy` in print mode, and **writes
   itself** the files the step must produce. It does not reinterpret the role: it is a conduit. The
   operational detail is in its own prompt.
 
@@ -48,7 +48,7 @@ delimited text, which the bridge writes to disk).
    any human answers to earlier questions.
 4. On return, treat the bridge's summary **as you would the native subagent's output**: same
    mechanical checks, same gates, same question brokering (convention
-   `${CLAUDE_PLUGIN_ROOT}/conventions/question-brokering.md`). For a new iteration (fixes or
+   `.claude/sdd/conventions/question-brokering.md`). For a new iteration (fixes or
    answers), relaunch `sdd-gemini-runner`. **Do not read the files** the bridge has written: trust
    the summary — the checks stay mechanical (the declared paths exist), never about the merits of
    the content.

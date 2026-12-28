@@ -25,4 +25,4 @@ the broker, and the subagent's context must not be lost.
 - Under `/sdd-auto` the orchestrator is also the gatekeeper. It answers the questions it can
   derive or decide, and puts only the business questions to the user (see that command).
 - The answers collected here are **not** knowledge base material: they resolve this step and live in
-  its artifact (convention `${CLAUDE_PLUGIN_ROOT}/conventions/knowledge-base.md`).
+  its artifact (convention `.claude/sdd/conventions/knowledge-base.md`).
