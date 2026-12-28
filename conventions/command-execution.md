@@ -25,10 +25,12 @@ Command output enters the agent's context and costs tokens: verbosity must be ke
   -Dtest=...`, a path or pattern for Vitest/Jest, `--grep` for Playwright).
 - **During the development of a batch, the e2e run stays on that batch** → only the e2e files
   written for it (by path or by title). Never the full e2e suite as an iteration loop.
-- **Full e2e suite → at the end of every batch**, in its closing run, once the batch's tests are
-  green: it is the end-to-end non-regression verdict of the batch.
-- **Global run of the unit/component suite** (all modules) → **on the last batch only**, as the
-  non-regression verdict over the entire plan.
+- **Closing run of an intermediate batch** → the batch's own tests, plus those of any component the
+  batch modified across module boundaries. Never the full e2e suite, never the whole unit suite: a
+  full pass is costly and the plan's closing run proves again whatever it would prove.
+- **Closing run of the last batch** → the **complete e2e suite and the whole unit/component suite**
+  (all modules), once the batch's tests are green: it is the non-regression verdict over the entire
+  plan.
 - Which one is the last batch is decided and communicated by the **orchestrator** (`/sdd-dev`): the
   subagent does not infer it on its own.
 - If a wider run finds a failure outside the current module → it is a regression: fix it in a narrow
