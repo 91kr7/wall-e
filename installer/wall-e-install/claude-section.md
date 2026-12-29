@@ -11,7 +11,9 @@
 - Not a development → questions, explanations, reviews, git operations, releases, and files that are not
   part of the application. Do these directly.
 - The only exception → the human says explicitly, for that request, to work without the workflow or to use
-  another of its commands (`/wall-e-analyse`, `/wall-e-plan`, `/wall-e-dev`).
+  another of its commands (`/wall-e-spec`, `/wall-e-analyse`, `/wall-e-plan`, `/wall-e-dev`).
+- **Spec mode** → after `/wall-e-spec`, the next messages of the human refine the specification, with no need
+  to repeat the command. Do not start `/wall-e` for them, until the human asks to develop the specification.
 - This rule is for the main session, when a request arrives. The subagents of the workflow (`wall-e-*`), and
   the session that is already running one of its commands, go on with their own step.
 <!-- wall-e:end -->

@@ -102,12 +102,26 @@ Here **a decision of the human always outranks one of the machine**, and it is r
 | `/wall-e <request>` | The whole journey, from the request to the merge |
 | `/wall-e` | Resumes the work left open |
 | `/wall-e-init` | Prepares the project |
+| `/wall-e-spec <rough text>` | Writes the specification with you, in as many rounds as you want |
 | `/wall-e-analyse` | Writes the analysis of a request |
 | `/wall-e-plan` | Turns an analysis into a plan |
 | `/wall-e-dev` | Develops and tests the batches of a plan |
 | `/wall-e-install` | Installs WALL-E in a project |
 
 Most of the time you need only the first one. The commands for the single steps stop for your approval.
+
+### Write the specification first
+
+Start with a rough text, written or dictated:
+
+```text
+/wall-e-spec the export should also have the archived users, but only for the admin
+```
+
+- WALL-E reads the project, writes a clean specification in `.wall-e/analysis/`, and asks what is not clear.
+- Keep writing to refine it. You type the command only once: it stays on until you start the development.
+- In a new session, `/wall-e-spec` alone continues the open specification.
+- When you like it → `/wall-e .wall-e/analysis/<file>.md`.
 
 ## House rules
 
