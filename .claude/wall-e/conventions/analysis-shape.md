@@ -17,8 +17,14 @@ case:
 - **NEW** → a new name: a slug derived from the requirement, in snake_case, 2-4 words (e.g.
   `base64_enc.md`).
 - **FIX** → edit the file of the related analysis (do not recompute the slug), with a minimal diff.
-- **EVOLUTION** → a new file, named `<starting-file-name>-<evolution-request-slug>.md` (e.g.
-  `base64_enc-streaming.md`); do not touch the old analysis.
+- **EVOLUTION** → a new file, named by the same rule as NEW, from its own request (e.g.
+  `stream_large_files.md`); do not touch the old analysis. The name never contains the name of the old
+  analysis: the link between the two is the `reference` field.
+
+The name of a new file is **unique**: no analysis, plan folder or branch has that slug already. Taken →
+choose a more specific one, still 2-4 words.
+
+Existing files with a long, chained name stay as they are, and are not a model for new names.
 
 ## File structure (schematic, fit for an AI)
 
@@ -108,7 +114,11 @@ frontmatter as `size:`.
 ## Who checks
 
 - The analyst chooses the sections, classifies, writes, and cuts before returning.
+- The **orchestrator verifies** that the name of a new file is free, because the analyst sees only the
+  analyses: no folder `.wall-e/plans/plan-<slug>/`, and no output from `git branch -a --list '*/<slug>'`.
+  Taken → the orchestrator renames the file and its `request_slug`.
 - The **orchestrator verifies** before committing: `wc -l` against the class in the frontmatter.
 - Over budget → the orchestrator sends the file back **once**, naming the class, the budget and the
   actual count. What comes back is committed as it is: the budget is a corrective, not a gate.
-- In `/wall-e-spec` the author and the orchestrator are the same session: it measures and cuts by itself.
+- In `/wall-e-spec` the author and the orchestrator are the same session: it measures and cuts by itself,
+  and checks the name before the first writing.
