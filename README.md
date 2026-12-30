@@ -101,6 +101,7 @@ Here **a decision of the human always outranks one of the machine**, and it is r
 |---------|--------------|
 | `/wall-e <request>` | The whole journey, from the request to the merge |
 | `/wall-e` | Resumes the work left open |
+| `/wall-e-fix <bug>` | Fixes a bug in a finished plan. No new analysis and no new plan |
 | `/wall-e-look <request>` | Changes only the look: a colour, a font, a margin. No analysis and no plan |
 | `/wall-e-init` | Prepares the project |
 | `/wall-e-spec <rough text>` | Writes the specification with you, in as many rounds as you want |
@@ -109,7 +110,8 @@ Here **a decision of the human always outranks one of the machine**, and it is r
 | `/wall-e-dev` | Develops and tests the batches of a plan |
 | `/wall-e-install` | Installs WALL-E in a project |
 
-Most of the time you need only the first one, and `/wall-e-look` for the small touches. The commands for the single steps stop for your approval.
+Most of the time you need only the first one, `/wall-e-fix` for the bugs and `/wall-e-look` for the small
+touches. The commands for the single steps stop for your approval.
 
 ### Write the specification first
 
@@ -123,6 +125,17 @@ Start with a rough text, written or dictated:
 - Keep writing to refine it. You type the command only once: it stays on until you start the development.
 - In a new session, `/wall-e-spec` alone continues the open specification.
 - When you like it → `/wall-e .wall-e/analysis/<file>.md`.
+
+### Fix a bug
+
+```text
+/wall-e-fix the list stays empty when the connection comes back
+```
+
+- WALL-E finds the batch that built the function, and reopens it: the analysis and the plan stay as they are.
+- First a test that fails because of the bug, then the fix, then the complete test suites, always.
+- The function does what was decided, and you now want something else → it is not a bug: he passes the request
+  to `/wall-e`.
 
 ### Change only the look
 
