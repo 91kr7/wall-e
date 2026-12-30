@@ -101,6 +101,7 @@ Here **a decision of the human always outranks one of the machine**, and it is r
 |---------|--------------|
 | `/wall-e <request>` | The whole journey, from the request to the merge |
 | `/wall-e` | Resumes the work left open |
+| `/wall-e-look <request>` | Changes only the look: a colour, a font, a margin. No analysis and no plan |
 | `/wall-e-init` | Prepares the project |
 | `/wall-e-spec <rough text>` | Writes the specification with you, in as many rounds as you want |
 | `/wall-e-analyse` | Writes the analysis of a request |
@@ -108,7 +109,7 @@ Here **a decision of the human always outranks one of the machine**, and it is r
 | `/wall-e-dev` | Develops and tests the batches of a plan |
 | `/wall-e-install` | Installs WALL-E in a project |
 
-Most of the time you need only the first one. The commands for the single steps stop for your approval.
+Most of the time you need only the first one, and `/wall-e-look` for the small touches. The commands for the single steps stop for your approval.
 
 ### Write the specification first
 
@@ -122,6 +123,18 @@ Start with a rough text, written or dictated:
 - Keep writing to refine it. You type the command only once: it stays on until you start the development.
 - In a new session, `/wall-e-spec` alone continues the open specification.
 - When you like it → `/wall-e .wall-e/analysis/<file>.md`.
+
+### Change only the look
+
+```text
+/wall-e-look you forgot the new colour on the icon of the settings window
+```
+
+- WALL-E makes the change, looks for the same defect in the other themes and layouts, and shows you the
+  screenshots.
+- Then he asks which tests to run: the related ones, all of them, or none.
+- It is only for **how things are drawn**. To remove a panel or to move a button is not a matter of look: he
+  passes the request to `/wall-e`.
 
 ## House rules
 
