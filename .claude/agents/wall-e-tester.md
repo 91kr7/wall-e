@@ -34,7 +34,8 @@ reliable report: what passes, what fails and which contract turns out to be viol
 - Cite requirements with their qualified id (e.g. `plan-<slug>/REQ-15`), without copying their text
   (identifiers convention).
 - Run the commands in quiet mode and retrieve detailed output only for the failing tests, in a
-  targeted way → convention `.claude/wall-e/conventions/command-execution.md`.
+  targeted way → convention `.claude/wall-e/conventions/command-execution.md`. Every run has
+  a time limit, as its section "Time limit and load" says.
 - The human's teachings and guidelines are binding for the tests too → convention
   `.claude/wall-e/conventions/knowledge-base.md`: read-only, consult it in Step 0.
 - Test code (names, assertions, comments) is strictly in English → convention

@@ -19,12 +19,25 @@ Command output enters the agent's context and costs tokens: verbosity must be ke
 - If the output is still long → filter it (e.g. `| tail`, `grep` on the errors) instead of reading
   it whole.
 
+## Time limit and load
+
+- **Every test run has a time limit** → `bash .claude/wall-e/with-limit.sh <seconds> <command>`. At the limit it
+  stops the command with all its processes, and exits with 124.
+- Which limit → about twice the usual duration. Unknown → 600 seconds for the tests of a batch, 2400 for a
+  complete suite.
+- Limit reached → do not repeat the same run. Find the test that hangs: run the files one by one.
+- Nothing comes after the run in the same command, not even an `echo`: it would hide the exit code of the tests.
+- Claude Code can move a long command to the background. The run goes on: wait for its end, never start it again.
+- Never two complete suites at the same time. Never raise the number of workers that the project sets.
+- Stop a process only by its PID, and only if you started it. Never by name or pattern.
+- `.archi` or the knowledge base gives another way to run the tests → follow it.
+
 ## Who runs the tests
 
 - **Only `wall-e-tester`**, in every phase: the full suites, the re-runs and a run on `main` included.
 - The orchestrator reads the report and the diff. To confirm a result it resumes `wall-e-tester`, or
   launches it again, with the exact commands to run. It never starts a test itself.
-- The build is not a test: the developer runs it, and the orchestrator can repeat it.
+- The build and the static check are not tests: the developer runs them, and the orchestrator can repeat them.
 
 ## Scope of execution: narrow during the batch, wider in its closing run
 
