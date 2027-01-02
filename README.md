@@ -184,9 +184,19 @@ Rubik's cubes. Here it is:
 
 ## Updates
 
-- **The workflow** updates itself at every `/wall-e`. Files that you edited in the project are never
+- **The workflow** updates itself to the latest release at every `/wall-e`. A release is a tag `vX.Y.Z` of this
+  repository. With no release yet, he follows `main`. Files that you edited in the project are never
   replaced without asking. No network → he works with the version he has.
 - **The installer** does not update itself. Pull this repository, and copy it again.
+
+### Publish a release
+
+What is on `main` reaches the projects only with a new tag:
+
+```bash
+git tag -a v1.0.0 -m "First release"
+git push origin main v1.0.0
+```
 
 ## Coming from `sdd`
 

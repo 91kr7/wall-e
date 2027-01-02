@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Updates the WALL-E workflow files of this project from GitHub.
+# Updates the WALL-E workflow files of this project to the latest release on GitHub.
+# A release is a tag vX.Y.Z. A source with no release yet gives its branch main.
 # Usage: update.sh [--keep | --overwrite]
 #   --keep       update everything except the files edited in this project
 #   --overwrite  update everything, the files edited in this project included
@@ -10,6 +11,12 @@ SOURCE="${WALLE_SOURCE:-https://github.com/91kr7/wall-e.git}"
 VERSION=.claude/wall-e/version
 
 skip() { echo "skipped $1"; exit 0; }
+
+# The latest release of the source, or nothing.
+latest_release() {
+  git ls-remote --tags --refs --sort=-v:refname "$SOURCE" 'v*' 2>/dev/null |
+    sed -n 's|.*refs/tags/\(v[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)$|\1|p' | head -1
+}
 
 # The workflow files of a commit of the source.
 files_of() { git -C "$work/source" ls-tree -r --name-only "$1" -- .claude/agents .claude/commands .claude/wall-e; }
@@ -27,15 +34,28 @@ main() {
   origin=$(git remote get-url origin 2>/dev/null)
   [ "${origin%.git}" = "${SOURCE%.git}" ] && skip "this is the source repository"
 
-  new=$(git ls-remote "$SOURCE" refs/heads/main 2>/dev/null | cut -f1)
-  [ -n "$new" ] || skip "GitHub cannot be reached"
+  heads=$(git ls-remote "$SOURCE" refs/heads/main 2>/dev/null)
+  [ -n "$heads" ] || skip "GitHub cannot be reached"
+  tag=$(latest_release)
+  if [ -n "$tag" ]; then
+    # An annotated tag has its commit in the line that ends with ^{}.
+    new=$(git ls-remote "$SOURCE" "refs/tags/$tag" "refs/tags/$tag^{}" 2>/dev/null | tail -1 | cut -f1)
+    [ -n "$new" ] || skip "the release $tag cannot be read"
+  else
+    new=${heads%%[[:space:]]*}
+  fi
   old=$(cat "$VERSION" 2>/dev/null)
   if [ "$new" = "$old" ]; then echo current; exit 0; fi
 
   work=$(mktemp -d) || skip "no temporary folder"
   trap 'rm -rf "$work"' EXIT
   git clone -q "$SOURCE" "$work/source" 2>/dev/null || skip "the download failed"
-  new=$(git -C "$work/source" rev-parse origin/main) || skip "the download failed"
+  # The files are copied from the working tree of the clone: it must be the release, not main.
+  git -C "$work/source" checkout -q --detach "$new" 2>/dev/null || skip "the download failed"
+  # The project already has commits that come after the release: never go back.
+  if [ -n "$old" ] && git -C "$work/source" merge-base --is-ancestor "$new" "$old" 2>/dev/null; then
+    echo current; exit 0
+  fi
   files=$(files_of "$new")
   listed .claude/commands/wall-e.md "$files" || skip "the source has no .claude folder"
 

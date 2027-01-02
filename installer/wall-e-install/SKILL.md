@@ -62,8 +62,8 @@ in the whole project. Run `bash ~/.claude/skills/wall-e-install/migrate.sh --che
 
 The project has its own copy of the workflow, older or edited by hand.
 
-- Get the latest version → `git clone --depth 1 https://github.com/91kr7/wall-e.git`
-  in a temporary folder. Compare the files listed with it.
+- Get the latest release → `git clone https://github.com/91kr7/wall-e.git` in a temporary folder, then check
+  out its highest tag `vX.Y.Z`. No tag → stay on `main`. Compare the files listed with it.
 - Tell the human, in plain words, which rules exist **only in the project**. A copy that is only older has
   none: say so.
 - Ask: replace them all with the latest version (recommended when nothing would be lost), or keep the files
