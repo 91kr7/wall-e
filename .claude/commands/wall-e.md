@@ -23,7 +23,7 @@ place of the human at every gate that is not a business decision.
   either let the workflow advance, send the work back to the same subagent with `SendMessage`, or
   escalate to the human.
 - All the conventions in `.claude/wall-e/conventions/` still hold: commit, branching, knowledge base,
-  writing style, command execution. Read the ones the manual commands cite.
+  writing style, command execution, static check. Read the ones the manual commands cite.
 
 ## Overrides of the manual commands
 
@@ -50,6 +50,7 @@ you found in one or two lines each.
 - A knowledge base entry at odds with a convention, with `.archi` or with the request (convention
   `knowledge-base.md`).
 - The **stack of an empty project**, when the request does not give it: it is the human's call.
+- The **static check**, when `.archi` has no row for it: whether to add it (convention `static-analysis.md`).
 - Workflow files edited in this project, when a newer version exists (see "Startup", step 4).
 - The starting conditions of `branching.md`: uncommitted changes in the working tree, or a branch
   already merged into `main`.
@@ -183,6 +184,8 @@ escalated. Otherwise accept the work, and log the finding with verdict `pass` an
 
 - The mechanical check of `/wall-e-dev` step 9. Also re-run the build yourself with the canonical quiet
   command in `.wall-e/.archi`: do not trust the report alone.
+- The same for the **static check**, if `.archi` declares one: run it. Another exit code than 0, a rule turned off
+  without a reason, or a new entry in the baseline → send back (convention `static-analysis.md`).
 - `git status` and `git diff --stat` show only files the batch INTs explain, plus specs and indexes.
   A file outside them → send back: justify it or revert it.
 - No test file was written or changed. No plan file was touched (`batches.md`, `requirements.md`,
@@ -240,7 +243,7 @@ escalated. Otherwise accept the work, and log the finding with verdict `pass` an
 3. Switch to the branch of the cycle (convention `branching.md`), except for a new request: phase 2
    opens it.
 4. **Update the workflow** → run `bash .claude/wall-e/update.sh`, once, before any subagent starts. It
-   compares the workflow files of this project with the latest version on GitHub. Act on the first line
+   compares the workflow files of this project with the latest release on GitHub. Act on the first line
    of its output:
    - `current` → go on.
    - `updated` → the files listed are the new ones. Read this file again, and go on from step 5 with
@@ -257,11 +260,13 @@ escalated. Otherwise accept the work, and log the finding with verdict `pass` an
 5. **Prepare the project** → `.wall-e/.archi` exists: go on. Missing, but there is a folder `.sdd/` → the
    project was not migrated from the old name of the workflow: stop, and tell the human to run
    `/wall-e-install`. Missing, and no `.sdd/` → follow `.claude/commands/wall-e-init.md`
-   with its steps 1 to 5, with the overrides, then go on by yourself to the phase found at step 2:
+   with its steps 1 to 5, with the overrides, then go on by yourself with step 6 and the phase found at step 2:
    - pass the subagent the parts of the request that concern the stack, if any. The rest of the request is
      not its work;
    - project empty and stack not given → escalate it before you launch the subagent;
    - gate **G0** comes before the commit.
+6. **Static check** → `.wall-e/.archi` has no `Static check` row: ask the human now, so that the rest of the run
+   needs no stop. The setup comes at phase 4 (convention `static-analysis.md`, "Setup").
 
 ### 2. Analysis
 
@@ -275,7 +280,8 @@ human validations.
 
 ### 4. Development and tests
 
-Follow `.claude/commands/wall-e-dev.md` from startup to step 16. Gate **G4** after every development
+Follow `.claude/commands/wall-e-dev.md` from startup to step 16. The human said yes to the static check → its
+setup comes before the next batch. Gate **G4** after every development
 run, gate **G5** after every test run. One change to its entry gates: a batch `in progress` with a
 clean working tree and no `implement batch` commit for it is work that was lost. Set it back to
 `todo` and log it. With uncommitted changes the working tree is not clean: escalate.
@@ -302,6 +308,7 @@ Report to the user, schematically:
 - The preparation of the project, if this cycle did it: the stack found or created, and the assumptions.
 - The update of the workflow: the new version, or why it was skipped. Omit the line if it was current.
 - The batches certified, with the main components touched.
+- The static check, if this cycle added it: the tool, and the number of old findings in the baseline.
 - **What behaves differently from before** → every row of `## Changes to today's behavior`, in the words of
   the user: today, after, and where the human asked for it. "None" if there are none.
 - Your decisions → count by phase, with the path of the gate log. Then list the decisions that most
@@ -312,6 +319,8 @@ Report to the user, schematically:
 - The technical debt items opened and closed, by id. Omit the line if there are none.
 - The acceptance checklist of every batch, as `/wall-e-dev` step 15 gives it: an optional manual check.
   Mark which look checks you did with screenshots and which are left to the human.
+- Last line → advise a new session for the next request: the state of the work is on file, and a long session
+  costs more at every step.
 
 ## Delegating to Gemini (on request)
 

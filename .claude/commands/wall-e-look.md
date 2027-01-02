@@ -65,7 +65,8 @@ The test → after the change, the screen shows **the same things**, in the same
    covered.
 6. **Update the specs** → only the lines that the change makes false. A later cycle compares its work with
    them, and would bring the old look back.
-7. Run the build, until it is green.
+7. Run the build, until it is green. Then the static check, if `.archi` declares one (convention
+   `static-analysis.md`).
 
 ### 3. Show and ask
 

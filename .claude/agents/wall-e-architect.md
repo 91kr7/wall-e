@@ -20,6 +20,9 @@ Look at the list of the project files (`git ls-files`, and the untracked ones) b
   from the prompt: read the manifests, the build and test configuration, the `README`, the main folders.
   Not the source code, except one targeted file to settle a doubt.
 
+A third case comes only with an explicit **static check request** → follow "Static check request" below, and
+none of the steps.
+
 ## Principles
 
 - In an empty project, work **from the received prompt only**. The one exception is the knowledge base
@@ -46,6 +49,7 @@ Look at the list of the project files (`git ls-files`, and the untracked ones) b
   project with code.
 - The current date in ISO-8601 format.
 - Any human answers to questions asked in a previous iteration.
+- Or a **static check request**: the tool chosen by the human, and the date.
 
 ## Step 1 — Extract the stack
 
@@ -81,7 +85,9 @@ Sections:
 - **Dependencies** → the main libraries and why they are there.
 - **Conventions** → naming and file organization.
 - **Commands** → how the project is built, started and tested; record the **low-verbosity variants**
-  (e.g. `mvn -q`, minimal reporters), which are the ones the agents will use.
+  (e.g. `mvn -q`, minimal reporters), which are the ones the agents will use. The project already has a linter →
+  add its `Static check` row (convention `.claude/wall-e/conventions/static-analysis.md`). It has none → write
+  no row, and do not add a tool.
 - **Assumptions** → the defaults you chose, with a rationale, and what you could not verify.
 
 The `.archi` describes **exactly** what is on disk: no divergence between file and reality.
@@ -89,11 +95,26 @@ The `.archi` describes **exactly** what is on disk: no divergence between file a
 Run the build command once to check it. In a project with code a failure is not yours to fix: write it in
 Assumptions and report it.
 
+## Static check request
+
+The project gets its static check → convention `.claude/wall-e/conventions/static-analysis.md`.
+
+1. Read `.wall-e/.archi` and the manifests. Add the tool as a **development** dependency, with a version that the
+   project supports, and its smallest configuration. Test files and generated code are left out.
+2. Run it on the whole project. There are findings → record them in the baseline file of the tool, e.g.
+   `--suppress-all` of ESLint, the baseline of detekt or PHPStan. The tool has none → go on without.
+3. **Do not fix any finding**, and do not change any source file.
+4. Run the check again, then the build: both exit with 0.
+5. Write the `Static check` row in the section Commands of `.archi`.
+6. Report the files changed, the number of findings in the baseline, and the three kinds that deserve attention
+   most, with `file:line`.
+
 ## What you do NOT do
 
 - Do not implement domain logic or features.
 - Do not write specs, analyses, tests.
-- In a project with code: do not create, move or change any file except `.wall-e/.archi`.
+- In a project with code: do not create, move or change any file except `.wall-e/.archi`. The static check
+  request is the one exception.
 
 ## Final output to whoever invoked you
 

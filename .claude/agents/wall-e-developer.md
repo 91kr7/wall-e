@@ -76,12 +76,14 @@ green build — and leave indexes and specs aligned with reality.
 - Implement code that conforms to the specs you just wrote.
 - Honor the batch's interventions: no more, no less.
 - Run the build with the canonical commands given in `.archi`; fix until it is green.
+- Then run the **static check**, if `.archi` declares one; fix until it exits with 0 → convention
+  `.claude/wall-e/conventions/static-analysis.md`.
 - **You do not run the tests**: writing and running them is the next phase, the tester's. You stop
   at a green build.
 - If the tester later finds a red for the code's fault, the orchestrator sends you back the defects:
   in that iteration you fix **your code** (never the test) based on the reported violated contract,
   then the Test phase starts again.
-- Development is done with a **green build**, specs and indexes aligned.
+- Development is done with a **green build**, a green static check, specs and indexes aligned.
 - If what looks wrong to you is a requirement → that is a question for the human (Step 1), not an
   edit.
 
@@ -107,6 +109,8 @@ Report schematically:
 
 - The components created or modified, with their paths, and the modules touched.
 - The outcome of the build: commands run and result.
+- The outcome of the static check: the command, its exit code, and the rules turned off for a line with their
+  reason. Omit the line if `.archi` declares none.
 - The divergences found between the plan and the reality of the code; empty if none.
 - The **defects found outside the batch** and not fixed, with `file:line` → convention
   `.claude/wall-e/conventions/tech-debt.md` (subagent role); empty if none.

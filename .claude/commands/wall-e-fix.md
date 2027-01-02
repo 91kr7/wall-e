@@ -15,7 +15,8 @@ batch that built the function is reopened, corrected and certified again.
 - These sections of `.claude/commands/wall-e.md` hold here too, read them: "When you stop for the human",
   "Answering questions", "Earlier decisions of the human", and the gates G4 and G5.
 - Conventions to read and follow, in `.claude/wall-e/conventions/`: `branching.md`, `commit.md`,
-  `command-execution.md`, `identifiers.md`, `tech-debt.md` and `knowledge-base.md` (orchestrator role).
+  `command-execution.md`, `static-analysis.md` (without its setup), `identifiers.md`,
+  `tech-debt.md` and `knowledge-base.md` (orchestrator role).
 
 ## Is it a bug?
 

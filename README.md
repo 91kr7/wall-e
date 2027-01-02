@@ -154,6 +154,8 @@ Start with a rough text, written or dictated:
 - **Today's behavior stays**, unless you asked to change it.
 - **One fact, one test, at one level.** No tests on colours and pixels, and no test that cannot fail.
 - **The smallest change** that satisfies the requirement.
+- **No new warnings.** A static check reads the code of every batch. He asks you once before he adds it to a
+  project, and the old findings do not block the work.
 - **Known defects are written down**, not forgotten: the register of the technical debt.
 - **What you teach is kept** in the project, in the knowledge base.
 
@@ -167,6 +169,7 @@ In this repository:
 | `.claude/agents/` | The agents |
 | `.claude/wall-e/conventions/` | The rules that the agents share |
 | `.claude/wall-e/update.sh` | The update from GitHub |
+| `.claude/wall-e/with-limit.sh` | Runs a command with a time limit |
 | `installer/wall-e-install/` | The installer |
 
 In your project, WALL-E keeps his collection in `.wall-e/`. In the film it is a truck full of lighters and

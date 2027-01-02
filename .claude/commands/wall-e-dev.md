@@ -20,6 +20,9 @@ Once a batch is certified, it moves on to the next, until the plan is complete o
   `.claude/wall-e/conventions/knowledge-base.md` (orchestrator role): read it and follow it.
 - You keep the **technical debt register** → convention
   `.claude/wall-e/conventions/tech-debt.md` (orchestrator role): read it and follow it.
+- You take care of the **static check** → convention
+  `.claude/wall-e/conventions/static-analysis.md` (orchestrator role): its setup, if it is missing, comes after
+  step 3 and before the next batch.
 
 ## Steps
 
@@ -68,7 +71,8 @@ Once a batch is certified, it moves on to the next, until the plan is complete o
    - a new module has its row in `modules.md`;
    - the subagent reports a **green** build; development **does not run the tests** — verification
      and non-regression are the Test phase's job. If in doubt, re-run the build yourself with the
-     canonical commands given in `.wall-e/.archi`.
+     canonical commands given in `.wall-e/.archi`;
+   - the static check exits with 0, if `.archi` declares one (convention `static-analysis.md`).
    - If something is missing, resume the same subagent with the precise list of gaps, until the
      check passes.
 10. Move the batch status to `implemented`, then **commit** the work of the developer (code, specs,
